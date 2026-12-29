@@ -16,9 +16,9 @@ namespace CQRSMediator.CQRS.Commands
             }
             public async Task<int> Handle(DeleteProductByIdCommand command, CancellationToken cancellationToken)
             {
-                var product = await context.Product.Where(a => a.Id == command.Id).FirstOrDefaultAsync();
+                var product = await context.Product.Where(a => a.Id == command.Id).FirstOrDefaultAsync(cancellationToken);
                 context.Product.Remove(product);
-                await context.SaveChangesAsync();
+                await context.SaveChangesAsync(cancellationToken);
                 return product.Id;
             }
         }

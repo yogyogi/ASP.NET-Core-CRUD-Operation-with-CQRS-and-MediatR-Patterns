@@ -22,7 +22,7 @@ namespace CQRSMediator.CQRS.Commands
                 product.Price = command.Price;
 
                 context.Product.Add(product);
-                await context.SaveChangesAsync();
+                await context.SaveChangesAsync(cancellationToken);
                 return product.Id;
             }
         }

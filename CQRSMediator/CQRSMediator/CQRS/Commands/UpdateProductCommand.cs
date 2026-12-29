@@ -1,5 +1,6 @@
 ﻿using CQRSMediator.Models;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace CQRSMediator.CQRS.Commands
 {
@@ -18,7 +19,7 @@ namespace CQRSMediator.CQRS.Commands
             }
             public async Task<int> Handle(UpdateProductCommand command, CancellationToken cancellationToken)
             {
-                var product = context.Product.Where(a => a.Id == command.Id).FirstOrDefault();
+                var product = await context.Product.Where(a => a.Id == command.Id).FirstOrDefaultAsync(cancellationToken);
 
                 if (product == null)
                 {
@@ -28,7 +29,7 @@ namespace CQRSMediator.CQRS.Commands
                 {
                     product.Name = command.Name;
                     product.Price = command.Price;
-                    await context.SaveChangesAsync();
+                    await context.SaveChangesAsync(cancellationToken);
                     return product.Id;
                 }
             }

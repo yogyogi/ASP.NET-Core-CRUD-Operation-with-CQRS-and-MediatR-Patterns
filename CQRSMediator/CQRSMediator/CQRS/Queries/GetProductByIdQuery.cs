@@ -16,7 +16,7 @@ namespace CQRSMediator.CQRS.Queries
             }
             public async Task<Product> Handle(GetProductByIdQuery query, CancellationToken cancellationToken)
             {
-                var product = await context.Product.Where(a => a.Id == query.Id).FirstOrDefaultAsync();
+                var product = await context.Product.AsNoTracking().Where(a => a.Id == query.Id).FirstOrDefaultAsync(cancellationToken);
                 return product;
             }
         }

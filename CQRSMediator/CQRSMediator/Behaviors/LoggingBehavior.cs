@@ -12,7 +12,7 @@ namespace CQRSMediator.Behaviors
 
         public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
         {
-            logger.LogInformation($"Befor {typeof(TRequest).Name}");
+            logger.LogInformation($"Before {typeof(TRequest).Name}");
             var response = await next();
             logger.LogInformation($"After {typeof(TResponse).Name}");
             return response;
