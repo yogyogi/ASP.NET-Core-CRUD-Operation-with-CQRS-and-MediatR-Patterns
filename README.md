@@ -1,8 +1,8 @@
 # ASP.NET Core CRUD Operation with CQRS and MediatR Patterns
 
-Here we will Implementing ASP.NET Core CRUD Operation with CQRS and MediatR Patterns. **Repository is updated to .NET 8.0**
+Here we will Implementing ASP.NET Core CRUD Operation with CQRS and MediatR Patterns. **Repository is updated to .NET 10.0**
 
-Read the entire article here - https://www.hosting.work/cqrs-mediatr-aspnet-core/
+Read the entire article here - https://www.yogihosting.com/aspnet-core-cqrs-mediatr/
 
 # Tutorial Contents
 1. What is CQRS Pattern
